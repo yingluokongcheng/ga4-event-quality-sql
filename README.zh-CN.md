@@ -64,9 +64,9 @@
 
 ## 本地运行
 
-本审核包不含虚拟环境、原始数据和数据库；现有ga4-local-dashboard目录保持原样，仍可使用原来的启动入口。
+仓库不含虚拟环境、原始数据和数据库。下载脚本复用校验通过的本地文件，只有新内容通过大小和两项哈希校验后才会逐个替换损坏的缓存。只检查缓存可运行 `python scripts/download.py --verify-only`。
 
-首次运行本包：在项目根目录打开终端，推荐Python 3.12（已验证版本）：
+建议使用已验证的 Python 3.12，在仓库根目录运行以下命令。
 
 ```powershell
 python scripts/setup_local.py
@@ -77,7 +77,9 @@ Windows也可依次双击Setup.cmd、Start_dashboard.cmd。打开http://127.0.0.
 
 首次安装和下载需要普通网络、约274MB源数据和额外环境/数据库空间，建议预留2GB以上。无需Google Cloud、计费项目或凭据。初始化后使用本地数据，服务只绑定本机，关闭Streamlit使用统计。
 
-完整重建和测试命令见[英文README](README.md#rebuild-and-validate)。历史审计HTML保留，构建命令重建审计CSV/JSON及本轮分析HTML。实现阶段14项测试通过，当时的比对清单含35份重建输出和1份原审计验证记录，共36份文件逐字节一致；具体边界见[验证记录](reports/verification.json)。
+在事件质量页选择全部设备和 11 月 21–24 日，能看到 4 个标记日中共 416 次购买事件。改为 12 月后，页面会说明范围内无标记日。设备在某日无记录时，事件数量保留为缺失。
+
+归档 HTML 中的发布状态反映生成报告时的情况。完整重建和测试命令见[英文README](README.md#rebuild-and-validate)。历史审计HTML保留，构建命令重建审计CSV/JSON及本轮分析HTML。实现阶段14项测试通过，当时的比对清单含35份重建输出和1份原审计验证记录，共36份文件逐字节一致；具体边界见[验证记录](reports/verification.json)。
 
 ## 局限
 

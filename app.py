@@ -25,7 +25,7 @@ st.markdown('<div class="small-label">EVENT QUALITY / OBSERVED PURCHASE PATHS</d
 st.title(page)
 st.info('第三方 GA4 扁平化副本 · 未与 Google 原表逐行核对。未记录购买 ≠ 真实流失；记录异常 ≠ 已证实的埋点故障。')
 if not data.DB.exists():
-    st.error('本地数据库尚未构建。请先运行 setup.ps1，或按 README 完成数据准备。');st.stop()
+    st.error('本地数据库尚未构建。请在项目根目录运行 python scripts/setup_local.py，Windows 也可双击 Setup.cmd。');st.stop()
 if len(period)!=2:
     st.warning('请选择完整的开始和结束日期。');st.stop()
 if not devices:
@@ -40,7 +40,7 @@ version=data.DB.stat().st_mtime_ns
 s=load_summary(start,end,devices,version)
 daily=load_daily(start,end,devices,version)
 scope='all'
-def integer(x):return f'{int(x):,}'
+def integer(x):return '—' if pd.isna(x) else f'{int(x):,}'
 def pct(x):return '—' if pd.isna(x) else f'{x:.2%}'
 def csv_download(df,label,key):
     st.download_button(label,df.to_csv(index=False).encode('utf-8-sig'),file_name=f'{key}.csv',mime='text/csv',key=key)
@@ -54,7 +54,7 @@ def group_table(frame):
 if page=='事件覆盖与质量':
     st.caption('本页按事件发生日期筛选，不是会话首次观察日期。图中数字是事件记录数，不是人数或订单数。')
     cards=st.columns(4)
-    vals=[('事件记录',integer(daily.event_rows.sum())),('有记录的日期',integer(daily.has_records.sum())),('选中固定异常日期',integer(daily.flagged.sum())),('购买事件记录',integer(daily.purchase_events.sum()))]
+    vals=[('事件记录',integer(daily.event_rows.sum(min_count=1))),('有记录的日期',integer(daily.has_records.sum())),('选中固定异常日期',integer(daily.flagged.sum())),('购买事件记录',integer(daily.purchase_events.sum(min_count=1)))]
     for col,(label,value) in zip(cards,vals):col.metric(label,value)
     st.subheader('每日事件覆盖')
     st.caption('橙色背景＝固定的18天标记；灰色背景＝当前设备/日期组合没有任何事件记录。零值不补齐、不平滑。四图纵轴独立。')
@@ -68,8 +68,21 @@ if page=='事件覆盖与质量':
             bars=alt.Chart(daily).mark_bar(color='#176B80',size=5).encode(x=alt.X('observed_date:T',title=None),y=alt.Y(f'{field}:Q',title='事件数'),tooltip=[alt.Tooltip('observed_date:T',title='日期',format='%Y-%m-%d'),alt.Tooltip(f'{field}:Q',title=label,format=',.0f'),'flagged:N'])
             st.altair_chart((backdrop+missing+bars).properties(title=label,height=210),use_container_width=True)
     st.subheader('固定异常日期明细')
-    st.warning('未记录加购，但存在结算/购买。原因未确认；不能称为用户全部放弃加购。')
     selected=daily[daily.flagged]
+    observed=selected[selected.has_records]
+    if selected.empty:
+        st.caption('当前日期范围没有固定异常日期。')
+    elif observed.empty:
+        st.info('当前设备在所选标记日没有事件记录，无法判断加购或购买数量。')
+    else:
+        missing=len(selected)-len(observed)
+        st.warning(
+            f"所选 {len(selected)} 个标记日中，{len(observed)} 天有记录，{missing} 天缺少记录。"
+            f"有记录日期合计：加购 {integer(observed.cart_events.sum(skipna=False))} 次，"
+            f"结算 {integer(observed.checkout_events.sum(skipna=False))} 次，"
+            f"购买 {integer(observed.purchase_events.sum(skipna=False))} 次。"
+            "缺失日期不计为零，记录缺口不能证明用户放弃购买。"
+        )
     st.dataframe(selected.rename(columns={'observed_date':'日期','event_rows':'全部事件','view_events':'浏览','cart_events':'加购','checkout_events':'结算','purchase_events':'购买','unusable_transaction_events':'交易编号不可用','has_records':'有事件记录','flagged':'固定标记'}),hide_index=True,width='stretch')
     with st.expander('按日期和设备查看事件明细'):
         detail=data.query('SELECT * FROM daily_device WHERE observed_date BETWEEN ?::DATE AND ?::DATE AND device IN (SELECT unnest(?)) ORDER BY 1,2',[str(start),str(end),devices])
@@ -148,5 +161,5 @@ with st.expander('口径、数据来源与限制'):
 - 第一/最后观察日的会话可能被样本边界截断；无session_start和跨度异常均保留。
 - 缺少原始参数、专用收入和币种等字段；无法分离真实未购买与记录缺失。
 - 来源固定提交：`41c4ee829b7c18cdb52810686768edfa035a42e0`。本地文件经过哈希核验，原表完整性未核验。
-- 本版本仅本地运行，尚未发布 GitHub。''')
+- 看板在本机运行。公开仓库提供代码和汇总结果，不包含原始事件或数据库。''')
 st.caption('GA4 LOCAL DIAGNOSTICS · 数据解释优先于业务归因 · 所有筛选仅改变观察范围，不改变固定口径')

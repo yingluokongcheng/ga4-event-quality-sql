@@ -16,7 +16,7 @@ A missing step in a funnel is not automatically a lost customer. This project se
 
 The analysis uses a pinned **third-party flattened GA4-derived extract**, not an export independently verified against Google's original tables. It covers **4,295,584 event rows, 360,129 identifiable sessions and 92 dates** from November 1, 2020 to January 31, 2021.
 
-## Where do cart records disappear?
+## When are add-to-cart events missing?
 
 ![Daily cart and purchase event counts. Purchases continue across both zero-cart periods.](docs/coverage.svg)
 
@@ -83,7 +83,7 @@ Three Chinese-language pages cover event quality, observed purchase paths and de
 
 ![Observed purchase paths: four evidence classes](reports/screenshots/purchase-paths.png)
 
-This screenshot is from the local application, not a hosted live service.
+The screenshot shows the local application. On the quality page, select November 21–24 with all devices to see 416 purchase events across four flagged dates. Switch to December to see a period without fixed flags. Days with no records for the selected devices remain unknown. The original flags stay fixed across filters.
 
 ## Run locally
 
@@ -102,7 +102,7 @@ Open **http://127.0.0.1:8501** and keep the process running; Ctrl+C stops it. If
 
 Initial installation/download requires ordinary internet access and about 274 MB of source data, plus space for dependencies and the database (allow roughly 2 GB or more). **No Google Cloud project, billing or credentials are required.** After setup, analysis uses local data. The service binds to loopback only and Streamlit usage collection is disabled. If another application occupies the port, add `--server.port=8502`.
 
-Raw data, databases and virtual environments are excluded. The downloader depends on upstream files remaining available.
+Raw data, databases and virtual environments are excluded. With the bundled manifest, the downloader reuses valid files and checks a replacement against the expected size, Git blob and SHA-256 before replacing a damaged file. It does this one file at a time. Network access is needed for missing or damaged files. To inspect a cache without modifying it, use the verification command below.
 
 ## Rebuild and validate
 
@@ -165,6 +165,8 @@ Setup.cmd / Start_dashboard.cmd
 ```
 
 [Detailed structure](docs/STRUCTURE.md) · [Results archive](reports/README.md)
+
+The retained HTML reports describe the original local analysis. Their publication labels reflect that earlier milestone.
 
 ## Data attribution
 

@@ -4,7 +4,7 @@ Audit date: 2026-10-16 (America/New_York user-facing date).
 
 ## Original dataset
 
-Google documents a three-month, obfuscated sample at `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`. The official access method requires a BigQuery-enabled Google Cloud project. The user explicitly requires local execution and cannot currently use Google Cloud.
+Google documents a three-month, obfuscated sample at `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`. The official access method requires a BigQuery-enabled Google Cloud project. This project uses a local DuckDB workflow with a pinned Parquet extract.
 
 - [Official sample documentation](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset)
 - [GA4 export schema](https://support.google.com/analytics/answer/7029846?hl=en)
@@ -20,6 +20,8 @@ Google warns about placeholder values and limited internal consistency. These wa
 - 114 Parquet files; total 274,098,689 bytes.
 - `source_manifest.json` records repository path, file size, source Git blob SHA-1, and independently computed SHA-256 for every downloaded file.
 - Author README and notebook describe extraction from Google's three monthly ranges. Notebook contains no explicit event-name/date exclusion beyond the stated range in its base SELECT, but this is not proof of a complete extraction.
+
+The [reference notebook](upstream/ga4-ecommerce-project-1-pyspark-etl.ipynb) replaces machine-specific paths with placeholders. The [upstream README](upstream/README.md) labels the source project and links out to its visualization. Both copies are for inspection only. The local build runs neither the notebook nor the cloud commands. The historical packaging checksums describe the earlier copies.
 
 ## Limits discovered during provenance review
 

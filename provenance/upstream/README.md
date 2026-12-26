@@ -1,3 +1,5 @@
+> Upstream documentation retained for source review. The tools and deployment described here belong to the [source project](https://github.com/DavidKingGH/dbt_portfolio_project_1/tree/41c4ee829b7c18cdb52810686768edfa035a42e0). See the [local DuckDB project](../../README.md) for this repository's workflow.
+
 # GA4 E-Commerce Analytics — End-to-End PySpark + dbt + CI/CD Pipeline
 
 **A modern data stack project demonstrating full pipeline ownership** — from raw GA4 event ingestion (PySpark) to BI-ready marts (dbt + MotherDuck), automated with GitHub Actions and visualized in Power BI.
@@ -106,7 +108,7 @@ A sample visualization (`purchase_revenue` by `touchpoint_medium` and `touchpoin
 - dbt gold models are BI-ready  
 - data lineage holds end-to-end from PySpark extraction through Power BI consumption  
 
-![Power BI Visualization of dbt Gold Models](./assets/powerbi_visual.png)
+[Power BI visualization in the upstream project](https://github.com/DavidKingGH/dbt_portfolio_project_1/tree/41c4ee829b7c18cdb52810686768edfa035a42e0#readme)
 <p align="center"><em>Example Power BI chart pulling purchase_revenue by source/medium from dbt gold marts.</em></p>
 ---
 
