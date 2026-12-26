@@ -16,6 +16,14 @@ A missing step in a funnel is not automatically a lost customer. This project se
 
 The analysis uses a pinned **third-party flattened GA4-derived extract**, not an export independently verified against Google's original tables. It covers **4,295,584 event rows, 360,129 identifiable sessions and 92 dates** from November 1, 2020 to January 31, 2021.
 
+## Where do cart records disappear?
+
+![Daily cart and purchase event counts. Purchases continue across both zero-cart periods.](docs/coverage.svg)
+
+**Start with the event logs for November 2–15 and 21–24.** The two periods contain 655 and 416 purchase events respectively. Check collection and export changes against those dates before proposing a checkout redesign. The daily totals alone cannot identify a cause.
+
+Run `python scripts/zero_cart_runs.py` with DuckDB 1.4.3 to reproduce the [two windows and flag checks](docs/ZERO_CART_RUNS.md) from the bundled [daily counts](reports/analysis/daily_coverage.csv). No raw download or database is needed. The 1,071 purchase **events on those dates** and 815 purchase **sessions touching those dates** have different units and time filters. A session can include multiple purchases or span midnight.
+
 ## Main findings
 
 | Session cohort | Sessions | Sessions with purchase records | Strict complete paths | Incomplete strict paths / purchase sessions |
@@ -39,6 +47,7 @@ All 4,848 purchase sessions partition into **2,778 strict complete**, **56 only 
 
 | Capability | Implementation and review entry point |
 |---|---|
+| Detect gaps with window functions | [Calendar runs](diagnostics/zero_cart_runs.sql) uses `LAG` and a cumulative `SUM` to group adjacent dates. Unknown coverage and missing days interrupt runs. |
 | Define event/session grain | Preserve source rows; validate identifiers; aggregate using the composite `(user_pseudo_id, ga_session_id)` key without splitting at midnight. [01_stage.sql](sql/01_stage.sql) |
 | Find an ordered subsequence | Chained CTEs and inequality joins select each earliest eligible next stage, allowing repeated stages instead of comparing only each stage's first timestamp. [02_paths.sql](sql/02_paths.sql) |
 | Diagnose sequence uncertainty | Separate `>` and `>=` matching; conditional aggregation of tied stages; correlated `EXISTS` checks for purchase prerequisites and 24-hour follow-up. [02_paths.sql](sql/02_paths.sql) |
@@ -48,7 +57,7 @@ All 4,848 purchase sessions partition into **2,778 strict complete**, **56 only 
 
 SQL performs aggregation, path construction and metric calculations. Python orchestrates ingestion, validation, reporting and the dashboard. Some parameterized reporting SQL lives in `dashboard/data.py`; audit export queries live in `scripts/audit.py`.
 
-This is a DuckDB implementation. It does not claim BigQuery, dbt, Spark, production ETL, window-function usage or measured query-performance improvements.
+This is a DuckDB implementation. It does not claim BigQuery, dbt, Spark, production ETL or measured query-performance improvements.
 
 ## Analysis flow
 
@@ -97,7 +106,17 @@ Raw data, databases and virtual environments are excluded. The downloader depend
 
 ## Rebuild and validate
 
-Stop the dashboard before rebuilding the database.
+For a quick check without the raw extract, run these commands from the repository root. The SVG check uses the Python standard library. The SQL tests also require DuckDB.
+
+```sh
+python scripts/plot_coverage.py --check
+python -m unittest discover -s tests -p test_zero_cart_runs.py -v
+python -m unittest discover -s tests -p test_verify_only.py -v
+```
+
+Run [plot_coverage.py](scripts/plot_coverage.py) without `--check` to regenerate the chart from the saved daily table. The chart checks the fixed snapshot. Use the separate SQL diagnostic to investigate a mismatch.
+
+Stop the dashboard before rebuilding the database. The first command below only checks the cache and never rewrites the source manifest. Run the remaining build steps in a working copy to preserve earlier exports.
 
 ```powershell
 .venv/Scripts/python scripts/download.py --verify-only
@@ -113,7 +132,7 @@ The original audit HTML is a retained historical report; these commands rebuild 
 .venv/Scripts/python -m unittest discover -s tests -p test_semantics.py -v
 ```
 
-The implementation milestone passed **14 tests**. A fresh database rebuild from cached inputs reproduced **36 result files byte for byte** with Python socket connection/DNS methods blocked; this was not an operating-system firewall test. The original audit's 47 files remained unchanged. These checks validate local reproducibility and implemented semantics, not original-data completeness.
+The original implementation milestone passed **14 tests**. Its [verification inventory](reports/verification.json) recorded **36 byte-identical files** (35 generated exports and one retained audit verification record) with Python socket connection/DNS methods blocked; this was not an operating-system firewall test. The original audit's 47 files remained unchanged. These checks validate local reproducibility and implemented semantics, not original-data completeness.
 
 [Historical verification](reports/verification.json) · [Packaging review](docs/RELEASE_REVIEW.md)
 
@@ -130,6 +149,7 @@ The implementation milestone passed **14 tests**. A fresh database rebuild from 
 
 ```text
 README.md / README.zh-CN.md    English homepage and Chinese explanation
+diagnostics/                  independent SQL over saved daily totals
 sql/                          event/session contracts, paths, audit and marts
 dashboard/data.py             shared read-only parameterized SQL
 app.py                        local Streamlit interface

@@ -12,6 +12,14 @@
 
 覆盖2020-11-01至2021-01-31，共92天、4,295,584条事件记录、360,129个可识别会话。
 
+## 先看两段连续零加购日期
+
+![92天的加购和购买事件，阴影标记两个零加购时段](docs/coverage.svg)
+
+11 月 2–15 日、21–24 日分别记录了 655 和 416 次购买事件。建议先对照版本记录排查这两段时间的事件采集和导出。1,071 是发生在这些日期的购买事件数，815 是任意事件触及这些日期且有购买记录的会话数。同一会话可以跨午夜，也可以记录多次购买。
+
+安装 DuckDB 1.4.3 后，在仓库根目录运行 `python scripts/zero_cart_runs.py` 即可用[日汇总](reports/analysis/daily_coverage.csv)复核日期，无需原始数据。独立的[窗口函数查询](diagnostics/zero_cart_runs.sql)用 LAG 和累计 SUM 分段，遇到日期缺失或加购记录未知就断开，再与固定标记对照。[诊断说明与测试](docs/ZERO_CART_RUNS.md)。运行 `python scripts/plot_coverage.py --check` 可只读核验图表。
+
 ## 结果与解释
 
 | 会话组 | 会话数 | 有购买记录 | 严格完整路径 | 严格路径不完整占购买会话 |
@@ -40,7 +48,7 @@
 - **分母与日历骨架：** NULLIF保留无分母的缺失值；区分“当天无任何记录”和“有记录但某事件为零”。
 - **口径测试：** 覆盖重复阶段、同刻事件、跨日会话、筛选不截断路径、空筛选、分类对账和随访截尾。
 
-主要计算在SQL中，Python负责组织运行、导出和界面。部分参数化SQL在dashboard/data.py，审计导出SQL在scripts/audit.py。不把未使用的窗口函数、dbt、Spark、BigQuery或生产数据平台列为本项目能力。
+主要计算在SQL中，Python负责组织运行、导出和界面。部分参数化SQL在dashboard/data.py，审计导出SQL在scripts/audit.py。窗口函数用于独立的日汇总诊断。原始会话路径仍用不等式连接和 CTE 构建。项目未使用 dbt、Spark、BigQuery 或生产数据平台。
 
 ## 分析流程与看板
 
@@ -69,7 +77,7 @@ Windows也可依次双击Setup.cmd、Start_dashboard.cmd。打开http://127.0.0.
 
 首次安装和下载需要普通网络、约274MB源数据和额外环境/数据库空间，建议预留2GB以上。无需Google Cloud、计费项目或凭据。初始化后使用本地数据，服务只绑定本机，关闭Streamlit使用统计。
 
-完整重建和测试命令见[英文README](README.md#rebuild-and-validate)。历史审计HTML保留，构建命令重建审计CSV/JSON及本轮分析HTML。实现阶段14项测试通过，独立目录重建36份结果逐字节一致；具体边界见[验证记录](reports/verification.json)。
+完整重建和测试命令见[英文README](README.md#rebuild-and-validate)。历史审计HTML保留，构建命令重建审计CSV/JSON及本轮分析HTML。实现阶段14项测试通过，当时的比对清单含35份重建输出和1份原审计验证记录，共36份文件逐字节一致；具体边界见[验证记录](reports/verification.json)。
 
 ## 局限
 

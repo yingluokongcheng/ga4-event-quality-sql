@@ -25,7 +25,15 @@ def main():
         files = [x for x in tree['tree'] if x['path'].startswith('ga4_data/fct/fact_events/') and x['path'].endswith('.parquet')]
         manifest = {'repository': REPO, 'commit': COMMIT, 'scope': 'third-party flattened event extract, not verified against Google original', 'files': files}
     raw = ROOT / 'data/raw'
-    raw.mkdir(parents=True, exist_ok=True)
+    if args.verify_only:
+        entries = manifest['files']
+        names = {Path(f['path']).name for f in entries}
+        if not entries or len(names) != len(entries) or any(not f.get('sha256') for f in entries):
+            raise ValueError('Expected a nonempty manifest with unique filenames and SHA-256 hashes')
+        if {p.name for p in raw.glob('*.parquet')} != names:
+            raise ValueError('Local Parquet files do not match the manifest')
+    else:
+        raw.mkdir(parents=True, exist_ok=True)
     def get(entry):
         dest = raw / Path(entry['path']).name
         if not dest.exists():
@@ -36,16 +44,20 @@ def main():
                 content = response.read()
             dest.write_bytes(content)
         content = dest.read_bytes()
-        assert len(content) == entry['size'], dest
-        assert hashlib.sha1(b'blob '+str(len(content)).encode()+b'\0'+content).hexdigest() == entry['sha'], dest
+        if len(content) != entry['size']:
+            raise ValueError(f'Size mismatch: {dest.name}')
+        blob = hashlib.sha1(b'blob '+str(len(content)).encode()+b'\0'+content).hexdigest()
+        if blob != entry['sha']:
+            raise ValueError(f'Git blob mismatch: {dest.name}')
         digest = hashlib.sha256(content).hexdigest()
-        if entry.get('sha256'):
-            assert entry['sha256'] == digest, dest
+        if entry.get('sha256') and entry['sha256'] != digest:
+            raise ValueError(f'SHA-256 mismatch: {dest.name}')
         return {**entry, 'sha256': digest}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         manifest['files'] = list(pool.map(get, manifest['files']))
-    manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    manifest_path.write_text(json.dumps(manifest, indent=2)+'\n', encoding='utf-8')
+    if not args.verify_only:
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(json.dumps(manifest, indent=2)+'\n', encoding='utf-8')
     print(f'Verified {len(manifest["files"])} files; {sum(x["size"] for x in manifest["files"]):,} bytes')
 
 if __name__ == '__main__':

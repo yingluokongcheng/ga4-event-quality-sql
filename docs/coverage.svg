@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="496" viewBox="0 0 900 496" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">18 days with no recorded add-to-cart events</title>
+<desc id="desc">Daily event counts from 2020-11-01 to 2021-01-31 on separate scales. The shaded dates (Nov 2–15 and Nov 21–24, 2020) have zero add-to-cart events. The extract records purchases on every one of those days, with 1,071 purchase events in total.</desc>
+<rect width="900" height="496" fill="#FFFFFF"/>
+<text x="32" y="32" fill="#116A70" font-size="14" font-weight="700" text-anchor="start">GA4   /   DAILY EVENT COVERAGE</text>
+<text x="866" y="32" fill="#486074" font-size="15" font-weight="400" text-anchor="end">Nov 2020 – Jan 2021   ·   92 days</text>
+<text x="32" y="69" fill="#142D40" font-size="28" font-weight="700" text-anchor="start">18 days with no recorded add-to-cart events</text>
+<text x="32" y="96" fill="#486074" font-size="17" font-weight="400" text-anchor="start">The extract records purchases on every one of those days, with 1,071 purchase events in total.</text>
+<path d="M32 117 H868" stroke="#D6E0E7"/>
+<text x="32" y="147" fill="#126D77" font-size="19" font-weight="700" text-anchor="start">Add-to-cart events per day</text>
+<text x="866" y="147" fill="#984500" font-size="16" font-weight="700" text-anchor="end">0 events on highlighted dates</text>
+<rect x="88.5" y="182" width="119.0" height="104" fill="#FFE6C3"/>
+<text x="148.0" y="174" fill="#984500" font-size="14" font-weight="700" text-anchor="middle">Nov 2–15</text>
+<rect x="250.0" y="182" width="34.0" height="104" fill="#FFE6C3"/>
+<text x="267.0" y="174" fill="#984500" font-size="14" font-weight="700" text-anchor="middle">Nov 21–24</text>
+<text x="68" y="291.0" fill="#486074" font-size="14" font-weight="400" text-anchor="end">0</text>
+<path d="M80 286.0 H862.0" stroke="#CFDBE3"/>
+<text x="68" y="239.0" fill="#486074" font-size="14" font-weight="400" text-anchor="end">1,200</text>
+<path d="M80 234.0 H862.0" stroke="#CFDBE3"/>
+<text x="68" y="187.0" fill="#486074" font-size="14" font-weight="400" text-anchor="end">2,400</text>
+<path d="M80 182.0 H862.0" stroke="#CFDBE3"/>
+<polyline points="84.25,285.827 92.75,286.000 101.25,286.000 109.75,286.000 118.25,286.000 126.75,286.000 135.25,286.000 143.75,286.000 152.25,286.000 160.75,286.000 169.25,286.000 177.75,286.000 186.25,286.000 194.75,286.000 203.25,286.000 211.75,282.317 220.25,262.817 228.75,259.090 237.25,277.897 245.75,285.350 254.25,286.000 262.75,286.000 271.25,286.000 279.75,286.000 288.25,273.130 296.75,240.630 305.25,232.743 313.75,239.373 322.25,250.857 330.75,209.430 339.25,214.370 347.75,222.560 356.25,230.273 364.75,218.357 373.25,239.937 381.75,251.723 390.25,237.163 398.75,209.083 407.25,208.563 415.75,210.643 424.25,193.483 432.75,226.157 441.25,245.267 449.75,219.787 458.25,201.803 466.75,211.900 475.25,214.587 483.75,215.410 492.25,252.373 500.75,262.817 509.25,249.557 517.75,238.203 526.25,237.640 534.75,265.070 543.25,265.980 551.75,271.353 560.25,264.333 568.75,258.570 577.25,261.907 585.75,268.667 594.25,266.760 602.75,273.217 611.25,272.827 619.75,276.077 628.25,268.840 636.75,262.687 645.25,257.573 653.75,260.260 662.25,264.420 670.75,265.980 679.25,272.567 687.75,262.730 696.25,253.717 704.75,257.183 713.25,256.360 721.75,261.213 730.25,270.530 738.75,272.957 747.25,269.187 755.75,255.103 764.25,245.917 772.75,258.180 781.25,256.663 789.75,269.880 798.25,265.503 806.75,265.200 815.25,264.073 823.75,261.083 832.25,265.287 840.75,264.940 849.25,270.010 857.75,273.217" fill="none" stroke="#126D77" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="84.25" cy="285.827" r="2.7" fill="#126D77"><title>2020-11-01 · Add-to-cart events per day · 4</title></circle>
+<circle cx="92.75" cy="286.000" r="2.7" fill="#984500"><title>2020-11-02 · Add-to-cart events per day · 0</title></circle>
+<circle cx="101.25" cy="286.000" r="2.7" fill="#984500"><title>2020-11-03 · Add-to-cart events per day · 0</title></circle>
+<circle cx="109.75" cy="286.000" r="2.7" fill="#984500"><title>2020-11-04 · Add-to-cart events per day · 0</title></circle>
+<circle cx="118.25" cy="286.000" r="2.7" fill="#984500"><title>2020-11-05 · Add-to-cart events per day · 0</title></circle>
+<circle cx="126.75" cy="286.000" r="2.7" fill="#984500"><title>2020-11-06 · Add-to-cart events per day · 0</title></circle>
+<circle cx="135.25" cy="286.000" r="2.7" fill="#984500"><title>2020-11-07 · Add-to-cart events per day · 0</title></circle>
+<circle cx="143.75" cy="286.000" r="2.7" fill="#984500"><title>2020-11-08 · Add-to-cart events per day · 0</title></circle>
+<circle cx="152.25" cy="286.000" r="2.7" fill="#984500"><title>2020-11-09 · Add-to-cart events per day · 0</title></circle>
+<circle cx="160.75" cy="286.000" r="2.7" fill="#984500"><title>2020-11-10 · Add-to-cart events per day · 0</title></circle>
+<circle cx="169.25" cy="286.000" r="2.7" fill="#984500"><title>2020-11-11 · Add-to-cart events per day · 0</title></circle>
+<circle cx="177.75" cy="286.000" r="2.7" fill="#984500"><title>2020-11-12 · Add-to-cart events per day · 0</title></circle>
+<circle cx="186.25" cy="286.000" r="2.7" fill="#984500"><title>2020-11-13 · Add-to-cart events per day · 0</title></circle>
+<circle cx="194.75" cy="286.000" r="2.7" fill="#984500"><title>2020-11-14 · Add-to-cart events per day · 0</title></circle>
+<circle cx="203.25" cy="286.000" r="2.7" fill="#984500"><title>2020-11-15 · Add-to-cart events per day · 0</title></circle>
+<circle cx="211.75" cy="282.317" r="2.7" fill="#126D77"><title>2020-11-16 · Add-to-cart events per day · 85</title></circle>
+<circle cx="220.25" cy="262.817" r="2.7" fill="#126D77"><title>2020-11-17 · Add-to-cart events per day · 535</title></circle>
+<circle cx="228.75" cy="259.090" r="2.7" fill="#126D77"><title>2020-11-18 · Add-to-cart events per day · 621</title></circle>
+<circle cx="237.25" cy="277.897" r="2.7" fill="#126D77"><title>2020-11-19 · Add-to-cart events per day · 187</title></circle>
+<circle cx="245.75" cy="285.350" r="2.7" fill="#126D77"><title>2020-11-20 · Add-to-cart events per day · 15</title></circle>
+<circle cx="254.25" cy="286.000" r="2.7" fill="#984500"><title>2020-11-21 · Add-to-cart events per day · 0</title></circle>
+<circle cx="262.75" cy="286.000" r="2.7" fill="#984500"><title>2020-11-22 · Add-to-cart events per day · 0</title></circle>
+<circle cx="271.25" cy="286.000" r="2.7" fill="#984500"><title>2020-11-23 · Add-to-cart events per day · 0</title></circle>
+<circle cx="279.75" cy="286.000" r="2.7" fill="#984500"><title>2020-11-24 · Add-to-cart events per day · 0</title></circle>
+<circle cx="288.25" cy="273.130" r="2.7" fill="#126D77"><title>2020-11-25 · Add-to-cart events per day · 297</title></circle>
+<circle cx="296.75" cy="240.630" r="2.7" fill="#126D77"><title>2020-11-26 · Add-to-cart events per day · 1,047</title></circle>
+<circle cx="305.25" cy="232.743" r="2.7" fill="#126D77"><title>2020-11-27 · Add-to-cart events per day · 1,229</title></circle>
+<circle cx="313.75" cy="239.373" r="2.7" fill="#126D77"><title>2020-11-28 · Add-to-cart events per day · 1,076</title></circle>
+<circle cx="322.25" cy="250.857" r="2.7" fill="#126D77"><title>2020-11-29 · Add-to-cart events per day · 811</title></circle>
+<circle cx="330.75" cy="209.430" r="2.7" fill="#126D77"><title>2020-11-30 · Add-to-cart events per day · 1,767</title></circle>
+<circle cx="339.25" cy="214.370" r="2.7" fill="#126D77"><title>2020-12-01 · Add-to-cart events per day · 1,653</title></circle>
+<circle cx="347.75" cy="222.560" r="2.7" fill="#126D77"><title>2020-12-02 · Add-to-cart events per day · 1,464</title></circle>
+<circle cx="356.25" cy="230.273" r="2.7" fill="#126D77"><title>2020-12-03 · Add-to-cart events per day · 1,286</title></circle>
+<circle cx="364.75" cy="218.357" r="2.7" fill="#126D77"><title>2020-12-04 · Add-to-cart events per day · 1,561</title></circle>
+<circle cx="373.25" cy="239.937" r="2.7" fill="#126D77"><title>2020-12-05 · Add-to-cart events per day · 1,063</title></circle>
+<circle cx="381.75" cy="251.723" r="2.7" fill="#126D77"><title>2020-12-06 · Add-to-cart events per day · 791</title></circle>
+<circle cx="390.25" cy="237.163" r="2.7" fill="#126D77"><title>2020-12-07 · Add-to-cart events per day · 1,127</title></circle>
+<circle cx="398.75" cy="209.083" r="2.7" fill="#126D77"><title>2020-12-08 · Add-to-cart events per day · 1,775</title></circle>
+<circle cx="407.25" cy="208.563" r="2.7" fill="#126D77"><title>2020-12-09 · Add-to-cart events per day · 1,787</title></circle>
+<circle cx="415.75" cy="210.643" r="2.7" fill="#126D77"><title>2020-12-10 · Add-to-cart events per day · 1,739</title></circle>
+<circle cx="424.25" cy="193.483" r="2.7" fill="#126D77"><title>2020-12-11 · Add-to-cart events per day · 2,135</title></circle>
+<circle cx="432.75" cy="226.157" r="2.7" fill="#126D77"><title>2020-12-12 · Add-to-cart events per day · 1,381</title></circle>
+<circle cx="441.25" cy="245.267" r="2.7" fill="#126D77"><title>2020-12-13 · Add-to-cart events per day · 940</title></circle>
+<circle cx="449.75" cy="219.787" r="2.7" fill="#126D77"><title>2020-12-14 · Add-to-cart events per day · 1,528</title></circle>
+<circle cx="458.25" cy="201.803" r="2.7" fill="#126D77"><title>2020-12-15 · Add-to-cart events per day · 1,943</title></circle>
+<circle cx="466.75" cy="211.900" r="2.7" fill="#126D77"><title>2020-12-16 · Add-to-cart events per day · 1,710</title></circle>
+<circle cx="475.25" cy="214.587" r="2.7" fill="#126D77"><title>2020-12-17 · Add-to-cart events per day · 1,648</title></circle>
+<circle cx="483.75" cy="215.410" r="2.7" fill="#126D77"><title>2020-12-18 · Add-to-cart events per day · 1,629</title></circle>
+<circle cx="492.25" cy="252.373" r="2.7" fill="#126D77"><title>2020-12-19 · Add-to-cart events per day · 776</title></circle>
+<circle cx="500.75" cy="262.817" r="2.7" fill="#126D77"><title>2020-12-20 · Add-to-cart events per day · 535</title></circle>
+<circle cx="509.25" cy="249.557" r="2.7" fill="#126D77"><title>2020-12-21 · Add-to-cart events per day · 841</title></circle>
+<circle cx="517.75" cy="238.203" r="2.7" fill="#126D77"><title>2020-12-22 · Add-to-cart events per day · 1,103</title></circle>
+<circle cx="526.25" cy="237.640" r="2.7" fill="#126D77"><title>2020-12-23 · Add-to-cart events per day · 1,116</title></circle>
+<circle cx="534.75" cy="265.070" r="2.7" fill="#126D77"><title>2020-12-24 · Add-to-cart events per day · 483</title></circle>
+<circle cx="543.25" cy="265.980" r="2.7" fill="#126D77"><title>2020-12-25 · Add-to-cart events per day · 462</title></circle>
+<circle cx="551.75" cy="271.353" r="2.7" fill="#126D77"><title>2020-12-26 · Add-to-cart events per day · 338</title></circle>
+<circle cx="560.25" cy="264.333" r="2.7" fill="#126D77"><title>2020-12-27 · Add-to-cart events per day · 500</title></circle>
+<circle cx="568.75" cy="258.570" r="2.7" fill="#126D77"><title>2020-12-28 · Add-to-cart events per day · 633</title></circle>
+<circle cx="577.25" cy="261.907" r="2.7" fill="#126D77"><title>2020-12-29 · Add-to-cart events per day · 556</title></circle>
+<circle cx="585.75" cy="268.667" r="2.7" fill="#126D77"><title>2020-12-30 · Add-to-cart events per day · 400</title></circle>
+<circle cx="594.25" cy="266.760" r="2.7" fill="#126D77"><title>2020-12-31 · Add-to-cart events per day · 444</title></circle>
+<circle cx="602.75" cy="273.217" r="2.7" fill="#126D77"><title>2021-01-01 · Add-to-cart events per day · 295</title></circle>
+<circle cx="611.25" cy="272.827" r="2.7" fill="#126D77"><title>2021-01-02 · Add-to-cart events per day · 304</title></circle>
+<circle cx="619.75" cy="276.077" r="2.7" fill="#126D77"><title>2021-01-03 · Add-to-cart events per day · 229</title></circle>
+<circle cx="628.25" cy="268.840" r="2.7" fill="#126D77"><title>2021-01-04 · Add-to-cart events per day · 396</title></circle>
+<circle cx="636.75" cy="262.687" r="2.7" fill="#126D77"><title>2021-01-05 · Add-to-cart events per day · 538</title></circle>
+<circle cx="645.25" cy="257.573" r="2.7" fill="#126D77"><title>2021-01-06 · Add-to-cart events per day · 656</title></circle>
+<circle cx="653.75" cy="260.260" r="2.7" fill="#126D77"><title>2021-01-07 · Add-to-cart events per day · 594</title></circle>
+<circle cx="662.25" cy="264.420" r="2.7" fill="#126D77"><title>2021-01-08 · Add-to-cart events per day · 498</title></circle>
+<circle cx="670.75" cy="265.980" r="2.7" fill="#126D77"><title>2021-01-09 · Add-to-cart events per day · 462</title></circle>
+<circle cx="679.25" cy="272.567" r="2.7" fill="#126D77"><title>2021-01-10 · Add-to-cart events per day · 310</title></circle>
+<circle cx="687.75" cy="262.730" r="2.7" fill="#126D77"><title>2021-01-11 · Add-to-cart events per day · 537</title></circle>
+<circle cx="696.25" cy="253.717" r="2.7" fill="#126D77"><title>2021-01-12 · Add-to-cart events per day · 745</title></circle>
+<circle cx="704.75" cy="257.183" r="2.7" fill="#126D77"><title>2021-01-13 · Add-to-cart events per day · 665</title></circle>
+<circle cx="713.25" cy="256.360" r="2.7" fill="#126D77"><title>2021-01-14 · Add-to-cart events per day · 684</title></circle>
+<circle cx="721.75" cy="261.213" r="2.7" fill="#126D77"><title>2021-01-15 · Add-to-cart events per day · 572</title></circle>
+<circle cx="730.25" cy="270.530" r="2.7" fill="#126D77"><title>2021-01-16 · Add-to-cart events per day · 357</title></circle>
+<circle cx="738.75" cy="272.957" r="2.7" fill="#126D77"><title>2021-01-17 · Add-to-cart events per day · 301</title></circle>
+<circle cx="747.25" cy="269.187" r="2.7" fill="#126D77"><title>2021-01-18 · Add-to-cart events per day · 388</title></circle>
+<circle cx="755.75" cy="255.103" r="2.7" fill="#126D77"><title>2021-01-19 · Add-to-cart events per day · 713</title></circle>
+<circle cx="764.25" cy="245.917" r="2.7" fill="#126D77"><title>2021-01-20 · Add-to-cart events per day · 925</title></circle>
+<circle cx="772.75" cy="258.180" r="2.7" fill="#126D77"><title>2021-01-21 · Add-to-cart events per day · 642</title></circle>
+<circle cx="781.25" cy="256.663" r="2.7" fill="#126D77"><title>2021-01-22 · Add-to-cart events per day · 677</title></circle>
+<circle cx="789.75" cy="269.880" r="2.7" fill="#126D77"><title>2021-01-23 · Add-to-cart events per day · 372</title></circle>
+<circle cx="798.25" cy="265.503" r="2.7" fill="#126D77"><title>2021-01-24 · Add-to-cart events per day · 473</title></circle>
+<circle cx="806.75" cy="265.200" r="2.7" fill="#126D77"><title>2021-01-25 · Add-to-cart events per day · 480</title></circle>
+<circle cx="815.25" cy="264.073" r="2.7" fill="#126D77"><title>2021-01-26 · Add-to-cart events per day · 506</title></circle>
+<circle cx="823.75" cy="261.083" r="2.7" fill="#126D77"><title>2021-01-27 · Add-to-cart events per day · 575</title></circle>
+<circle cx="832.25" cy="265.287" r="2.7" fill="#126D77"><title>2021-01-28 · Add-to-cart events per day · 478</title></circle>
+<circle cx="840.75" cy="264.940" r="2.7" fill="#126D77"><title>2021-01-29 · Add-to-cart events per day · 486</title></circle>
+<circle cx="849.25" cy="270.010" r="2.7" fill="#126D77"><title>2021-01-30 · Add-to-cart events per day · 369</title></circle>
+<circle cx="857.75" cy="273.217" r="2.7" fill="#126D77"><title>2021-01-31 · Add-to-cart events per day · 295</title></circle>
+<text x="32" y="311" fill="#3456A0" font-size="19" font-weight="700" text-anchor="start">Purchase events per day</text>
+<text x="866" y="311" fill="#984500" font-size="16" font-weight="700" text-anchor="end">1,071 events on highlighted dates</text>
+<rect x="88.5" y="346" width="119.0" height="104" fill="#FFE6C3"/>
+<rect x="250.0" y="346" width="34.0" height="104" fill="#FFE6C3"/>
+<text x="68" y="455.0" fill="#486074" font-size="14" font-weight="400" text-anchor="end">0</text>
+<path d="M80 450.0 H862.0" stroke="#CFDBE3"/>
+<text x="68" y="403.0" fill="#486074" font-size="14" font-weight="400" text-anchor="end">90</text>
+<path d="M80 398.0 H862.0" stroke="#CFDBE3"/>
+<text x="68" y="351.0" fill="#486074" font-size="14" font-weight="400" text-anchor="end">180</text>
+<path d="M80 346.0 H862.0" stroke="#CFDBE3"/>
+<polyline points="84.25,441.911 92.75,421.689 101.25,421.689 109.75,423.422 118.25,434.978 126.75,416.489 135.25,432.089 143.75,431.511 152.25,419.956 160.75,413.022 169.25,413.022 177.75,418.800 186.25,404.356 194.75,432.667 203.25,437.867 211.75,410.133 220.25,393.378 228.75,410.711 237.25,401.467 245.75,381.822 254.25,410.711 262.75,415.333 271.25,368.533 279.75,365.067 288.25,387.600 296.75,417.067 305.25,393.956 313.75,404.933 322.25,420.533 330.75,368.533 339.25,388.178 347.75,402.622 356.25,398.000 364.75,394.533 373.25,399.733 381.75,425.733 390.25,386.444 398.75,379.511 407.25,363.333 415.75,367.378 424.25,357.556 432.75,388.756 441.25,407.244 449.75,392.800 458.25,369.689 466.75,367.378 475.25,377.200 483.75,388.178 492.25,419.956 500.75,438.444 509.25,419.378 517.75,415.333 526.25,411.289 534.75,436.711 543.25,440.178 551.75,440.178 560.25,438.444 568.75,429.200 577.25,436.133 585.75,428.622 594.25,435.556 602.75,441.911 611.25,441.911 619.75,441.911 628.25,440.756 636.75,433.244 645.25,432.089 653.75,434.978 662.25,430.356 670.75,438.444 679.25,441.911 687.75,433.822 696.25,422.267 704.75,429.200 713.25,418.800 721.75,422.844 730.25,434.400 738.75,441.911 747.25,439.022 755.75,421.689 764.25,394.533 772.75,419.956 781.25,392.222 789.75,425.156 798.25,429.200 806.75,414.756 815.25,418.222 823.75,418.800 832.25,410.133 840.75,418.800 849.25,432.089 857.75,439.022" fill="none" stroke="#3456A0" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="84.25" cy="441.911" r="2.7" fill="#3456A0"><title>2020-11-01 · Purchase events per day · 14</title></circle>
+<circle cx="92.75" cy="421.689" r="2.7" fill="#984500"><title>2020-11-02 · Purchase events per day · 49</title></circle>
+<circle cx="101.25" cy="421.689" r="2.7" fill="#984500"><title>2020-11-03 · Purchase events per day · 49</title></circle>
+<circle cx="109.75" cy="423.422" r="2.7" fill="#984500"><title>2020-11-04 · Purchase events per day · 46</title></circle>
+<circle cx="118.25" cy="434.978" r="2.7" fill="#984500"><title>2020-11-05 · Purchase events per day · 26</title></circle>
+<circle cx="126.75" cy="416.489" r="2.7" fill="#984500"><title>2020-11-06 · Purchase events per day · 58</title></circle>
+<circle cx="135.25" cy="432.089" r="2.7" fill="#984500"><title>2020-11-07 · Purchase events per day · 31</title></circle>
+<circle cx="143.75" cy="431.511" r="2.7" fill="#984500"><title>2020-11-08 · Purchase events per day · 32</title></circle>
+<circle cx="152.25" cy="419.956" r="2.7" fill="#984500"><title>2020-11-09 · Purchase events per day · 52</title></circle>
+<circle cx="160.75" cy="413.022" r="2.7" fill="#984500"><title>2020-11-10 · Purchase events per day · 64</title></circle>
+<circle cx="169.25" cy="413.022" r="2.7" fill="#984500"><title>2020-11-11 · Purchase events per day · 64</title></circle>
+<circle cx="177.75" cy="418.800" r="2.7" fill="#984500"><title>2020-11-12 · Purchase events per day · 54</title></circle>
+<circle cx="186.25" cy="404.356" r="2.7" fill="#984500"><title>2020-11-13 · Purchase events per day · 79</title></circle>
+<circle cx="194.75" cy="432.667" r="2.7" fill="#984500"><title>2020-11-14 · Purchase events per day · 30</title></circle>
+<circle cx="203.25" cy="437.867" r="2.7" fill="#984500"><title>2020-11-15 · Purchase events per day · 21</title></circle>
+<circle cx="211.75" cy="410.133" r="2.7" fill="#3456A0"><title>2020-11-16 · Purchase events per day · 69</title></circle>
+<circle cx="220.25" cy="393.378" r="2.7" fill="#3456A0"><title>2020-11-17 · Purchase events per day · 98</title></circle>
+<circle cx="228.75" cy="410.711" r="2.7" fill="#3456A0"><title>2020-11-18 · Purchase events per day · 68</title></circle>
+<circle cx="237.25" cy="401.467" r="2.7" fill="#3456A0"><title>2020-11-19 · Purchase events per day · 84</title></circle>
+<circle cx="245.75" cy="381.822" r="2.7" fill="#3456A0"><title>2020-11-20 · Purchase events per day · 118</title></circle>
+<circle cx="254.25" cy="410.711" r="2.7" fill="#984500"><title>2020-11-21 · Purchase events per day · 68</title></circle>
+<circle cx="262.75" cy="415.333" r="2.7" fill="#984500"><title>2020-11-22 · Purchase events per day · 60</title></circle>
+<circle cx="271.25" cy="368.533" r="2.7" fill="#984500"><title>2020-11-23 · Purchase events per day · 141</title></circle>
+<circle cx="279.75" cy="365.067" r="2.7" fill="#984500"><title>2020-11-24 · Purchase events per day · 147</title></circle>
+<circle cx="288.25" cy="387.600" r="2.7" fill="#3456A0"><title>2020-11-25 · Purchase events per day · 108</title></circle>
+<circle cx="296.75" cy="417.067" r="2.7" fill="#3456A0"><title>2020-11-26 · Purchase events per day · 57</title></circle>
+<circle cx="305.25" cy="393.956" r="2.7" fill="#3456A0"><title>2020-11-27 · Purchase events per day · 97</title></circle>
+<circle cx="313.75" cy="404.933" r="2.7" fill="#3456A0"><title>2020-11-28 · Purchase events per day · 78</title></circle>
+<circle cx="322.25" cy="420.533" r="2.7" fill="#3456A0"><title>2020-11-29 · Purchase events per day · 51</title></circle>
+<circle cx="330.75" cy="368.533" r="2.7" fill="#3456A0"><title>2020-11-30 · Purchase events per day · 141</title></circle>
+<circle cx="339.25" cy="388.178" r="2.7" fill="#3456A0"><title>2020-12-01 · Purchase events per day · 107</title></circle>
+<circle cx="347.75" cy="402.622" r="2.7" fill="#3456A0"><title>2020-12-02 · Purchase events per day · 82</title></circle>
+<circle cx="356.25" cy="398.000" r="2.7" fill="#3456A0"><title>2020-12-03 · Purchase events per day · 90</title></circle>
+<circle cx="364.75" cy="394.533" r="2.7" fill="#3456A0"><title>2020-12-04 · Purchase events per day · 96</title></circle>
+<circle cx="373.25" cy="399.733" r="2.7" fill="#3456A0"><title>2020-12-05 · Purchase events per day · 87</title></circle>
+<circle cx="381.75" cy="425.733" r="2.7" fill="#3456A0"><title>2020-12-06 · Purchase events per day · 42</title></circle>
+<circle cx="390.25" cy="386.444" r="2.7" fill="#3456A0"><title>2020-12-07 · Purchase events per day · 110</title></circle>
+<circle cx="398.75" cy="379.511" r="2.7" fill="#3456A0"><title>2020-12-08 · Purchase events per day · 122</title></circle>
+<circle cx="407.25" cy="363.333" r="2.7" fill="#3456A0"><title>2020-12-09 · Purchase events per day · 150</title></circle>
+<circle cx="415.75" cy="367.378" r="2.7" fill="#3456A0"><title>2020-12-10 · Purchase events per day · 143</title></circle>
+<circle cx="424.25" cy="357.556" r="2.7" fill="#3456A0"><title>2020-12-11 · Purchase events per day · 160</title></circle>
+<circle cx="432.75" cy="388.756" r="2.7" fill="#3456A0"><title>2020-12-12 · Purchase events per day · 106</title></circle>
+<circle cx="441.25" cy="407.244" r="2.7" fill="#3456A0"><title>2020-12-13 · Purchase events per day · 74</title></circle>
+<circle cx="449.75" cy="392.800" r="2.7" fill="#3456A0"><title>2020-12-14 · Purchase events per day · 99</title></circle>
+<circle cx="458.25" cy="369.689" r="2.7" fill="#3456A0"><title>2020-12-15 · Purchase events per day · 139</title></circle>
+<circle cx="466.75" cy="367.378" r="2.7" fill="#3456A0"><title>2020-12-16 · Purchase events per day · 143</title></circle>
+<circle cx="475.25" cy="377.200" r="2.7" fill="#3456A0"><title>2020-12-17 · Purchase events per day · 126</title></circle>
+<circle cx="483.75" cy="388.178" r="2.7" fill="#3456A0"><title>2020-12-18 · Purchase events per day · 107</title></circle>
+<circle cx="492.25" cy="419.956" r="2.7" fill="#3456A0"><title>2020-12-19 · Purchase events per day · 52</title></circle>
+<circle cx="500.75" cy="438.444" r="2.7" fill="#3456A0"><title>2020-12-20 · Purchase events per day · 20</title></circle>
+<circle cx="509.25" cy="419.378" r="2.7" fill="#3456A0"><title>2020-12-21 · Purchase events per day · 53</title></circle>
+<circle cx="517.75" cy="415.333" r="2.7" fill="#3456A0"><title>2020-12-22 · Purchase events per day · 60</title></circle>
+<circle cx="526.25" cy="411.289" r="2.7" fill="#3456A0"><title>2020-12-23 · Purchase events per day · 67</title></circle>
+<circle cx="534.75" cy="436.711" r="2.7" fill="#3456A0"><title>2020-12-24 · Purchase events per day · 23</title></circle>
+<circle cx="543.25" cy="440.178" r="2.7" fill="#3456A0"><title>2020-12-25 · Purchase events per day · 17</title></circle>
+<circle cx="551.75" cy="440.178" r="2.7" fill="#3456A0"><title>2020-12-26 · Purchase events per day · 17</title></circle>
+<circle cx="560.25" cy="438.444" r="2.7" fill="#3456A0"><title>2020-12-27 · Purchase events per day · 20</title></circle>
+<circle cx="568.75" cy="429.200" r="2.7" fill="#3456A0"><title>2020-12-28 · Purchase events per day · 36</title></circle>
+<circle cx="577.25" cy="436.133" r="2.7" fill="#3456A0"><title>2020-12-29 · Purchase events per day · 24</title></circle>
+<circle cx="585.75" cy="428.622" r="2.7" fill="#3456A0"><title>2020-12-30 · Purchase events per day · 37</title></circle>
+<circle cx="594.25" cy="435.556" r="2.7" fill="#3456A0"><title>2020-12-31 · Purchase events per day · 25</title></circle>
+<circle cx="602.75" cy="441.911" r="2.7" fill="#3456A0"><title>2021-01-01 · Purchase events per day · 14</title></circle>
+<circle cx="611.25" cy="441.911" r="2.7" fill="#3456A0"><title>2021-01-02 · Purchase events per day · 14</title></circle>
+<circle cx="619.75" cy="441.911" r="2.7" fill="#3456A0"><title>2021-01-03 · Purchase events per day · 14</title></circle>
+<circle cx="628.25" cy="440.756" r="2.7" fill="#3456A0"><title>2021-01-04 · Purchase events per day · 16</title></circle>
+<circle cx="636.75" cy="433.244" r="2.7" fill="#3456A0"><title>2021-01-05 · Purchase events per day · 29</title></circle>
+<circle cx="645.25" cy="432.089" r="2.7" fill="#3456A0"><title>2021-01-06 · Purchase events per day · 31</title></circle>
+<circle cx="653.75" cy="434.978" r="2.7" fill="#3456A0"><title>2021-01-07 · Purchase events per day · 26</title></circle>
+<circle cx="662.25" cy="430.356" r="2.7" fill="#3456A0"><title>2021-01-08 · Purchase events per day · 34</title></circle>
+<circle cx="670.75" cy="438.444" r="2.7" fill="#3456A0"><title>2021-01-09 · Purchase events per day · 20</title></circle>
+<circle cx="679.25" cy="441.911" r="2.7" fill="#3456A0"><title>2021-01-10 · Purchase events per day · 14</title></circle>
+<circle cx="687.75" cy="433.822" r="2.7" fill="#3456A0"><title>2021-01-11 · Purchase events per day · 28</title></circle>
+<circle cx="696.25" cy="422.267" r="2.7" fill="#3456A0"><title>2021-01-12 · Purchase events per day · 48</title></circle>
+<circle cx="704.75" cy="429.200" r="2.7" fill="#3456A0"><title>2021-01-13 · Purchase events per day · 36</title></circle>
+<circle cx="713.25" cy="418.800" r="2.7" fill="#3456A0"><title>2021-01-14 · Purchase events per day · 54</title></circle>
+<circle cx="721.75" cy="422.844" r="2.7" fill="#3456A0"><title>2021-01-15 · Purchase events per day · 47</title></circle>
+<circle cx="730.25" cy="434.400" r="2.7" fill="#3456A0"><title>2021-01-16 · Purchase events per day · 27</title></circle>
+<circle cx="738.75" cy="441.911" r="2.7" fill="#3456A0"><title>2021-01-17 · Purchase events per day · 14</title></circle>
+<circle cx="747.25" cy="439.022" r="2.7" fill="#3456A0"><title>2021-01-18 · Purchase events per day · 19</title></circle>
+<circle cx="755.75" cy="421.689" r="2.7" fill="#3456A0"><title>2021-01-19 · Purchase events per day · 49</title></circle>
+<circle cx="764.25" cy="394.533" r="2.7" fill="#3456A0"><title>2021-01-20 · Purchase events per day · 96</title></circle>
+<circle cx="772.75" cy="419.956" r="2.7" fill="#3456A0"><title>2021-01-21 · Purchase events per day · 52</title></circle>
+<circle cx="781.25" cy="392.222" r="2.7" fill="#3456A0"><title>2021-01-22 · Purchase events per day · 100</title></circle>
+<circle cx="789.75" cy="425.156" r="2.7" fill="#3456A0"><title>2021-01-23 · Purchase events per day · 43</title></circle>
+<circle cx="798.25" cy="429.200" r="2.7" fill="#3456A0"><title>2021-01-24 · Purchase events per day · 36</title></circle>
+<circle cx="806.75" cy="414.756" r="2.7" fill="#3456A0"><title>2021-01-25 · Purchase events per day · 61</title></circle>
+<circle cx="815.25" cy="418.222" r="2.7" fill="#3456A0"><title>2021-01-26 · Purchase events per day · 55</title></circle>
+<circle cx="823.75" cy="418.800" r="2.7" fill="#3456A0"><title>2021-01-27 · Purchase events per day · 54</title></circle>
+<circle cx="832.25" cy="410.133" r="2.7" fill="#3456A0"><title>2021-01-28 · Purchase events per day · 69</title></circle>
+<circle cx="840.75" cy="418.800" r="2.7" fill="#3456A0"><title>2021-01-29 · Purchase events per day · 54</title></circle>
+<circle cx="849.25" cy="432.089" r="2.7" fill="#3456A0"><title>2021-01-30 · Purchase events per day · 31</title></circle>
+<circle cx="857.75" cy="439.022" r="2.7" fill="#3456A0"><title>2021-01-31 · Purchase events per day · 19</title></circle>
+<path d="M84.25 455 v5" stroke="#486074"/>
+<text x="84.25" y="479" fill="#486074" font-size="14" font-weight="400" text-anchor="middle">Nov 1</text>
+<path d="M203.25 455 v5" stroke="#486074"/>
+<text x="203.25" y="479" fill="#486074" font-size="14" font-weight="400" text-anchor="middle">Nov 15</text>
+<path d="M339.25 455 v5" stroke="#486074"/>
+<text x="339.25" y="479" fill="#486074" font-size="14" font-weight="400" text-anchor="middle">Dec 1</text>
+<path d="M458.25 455 v5" stroke="#486074"/>
+<text x="458.25" y="479" fill="#486074" font-size="14" font-weight="400" text-anchor="middle">Dec 15</text>
+<path d="M602.75 455 v5" stroke="#486074"/>
+<text x="602.75" y="479" fill="#486074" font-size="14" font-weight="400" text-anchor="middle">Jan 1</text>
+<path d="M721.75 455 v5" stroke="#486074"/>
+<text x="721.75" y="479" fill="#486074" font-size="14" font-weight="400" text-anchor="middle">Jan 15</text>
+<path d="M857.75 455 v5" stroke="#486074"/>
+<text x="857.75" y="479" fill="#486074" font-size="14" font-weight="400" text-anchor="middle">Jan 31</text>
+</svg>

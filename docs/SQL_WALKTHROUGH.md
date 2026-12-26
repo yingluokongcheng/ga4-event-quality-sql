@@ -36,6 +36,10 @@ The calendar spine in [data.py](../dashboard/data.py) uses generate_series and a
 
 Ratios use NULLIF(denominator,0). Undefined rates are NA, not 0%. Empty device selection does not silently revert to all devices.
 
+## Find contiguous zero-cart runs
+
+The [diagnostic query](../diagnostics/zero_cart_runs.sql) classifies observed zeroes independently of the frozen flags. Within each finding, `LAG` gives the previous calendar date. A running `SUM` starts a new group at every gap. For example, two zeroes on Monday and Wednesday cannot form one run if Tuesday is missing. See [the two windows and their audit reconciliation](ZERO_CART_RUNS.md).
+
 ## Separate units and follow-up windows
 
 [03_quality.sql](../sql/03_quality.sql) audits transaction IDs without claiming one event equals one unique order. Correlated EXISTS in [02_paths.sql](../sql/02_paths.sql) checks purchase prerequisites and user-level follow-up.
@@ -50,4 +54,4 @@ Each pseudo-user has one first-checkout anchor. Full follow-up must fit before t
 
 Fixtures are separate from empirical data. Tests cannot validate the upstream collection pipeline.
 
-DuckDB-specific features include FILTER, GROUP BY ALL, macros, generate_series and lateral VALUES. Porting requires syntax/semantic checks. No window functions or EXPLAIN-based performance benchmark were implemented.
+DuckDB-specific features include FILTER, GROUP BY ALL, macros, generate_series and lateral VALUES. Porting requires syntax/semantic checks. The window functions run only on daily aggregates. No EXPLAIN-based performance benchmark was performed.
