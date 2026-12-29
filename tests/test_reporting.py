@@ -5,6 +5,27 @@ import duckdb
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from dashboard import data
+from scripts.audit import parquet_pattern
+
+
+class LiteralParquetPaths(unittest.TestCase):
+    def test_brackets_select_only_verified_directory_for_rows_and_schema(self):
+        with tempfile.TemporaryDirectory() as tmp, duckdb.connect() as con:
+            folder = Path(tmp) / "O'Brien [run]"
+            other = Path(tmp) / "O'Brien r"
+            folder.mkdir()
+            other.mkdir()
+            for part, marker in (("first", 11), ("second", 12)):
+                con.execute(f"COPY (SELECT {marker} AS marker) TO ? (FORMAT PARQUET)",
+                            [(folder / f"{part}.parquet").as_posix()])
+            con.execute("COPY (SELECT 22 AS decoy) TO ? (FORMAT PARQUET)",
+                        [(other / "first.parquet").as_posix()])
+            path = parquet_pattern(folder)
+            rows = con.execute(f"SELECT * FROM read_parquet('{path}') ORDER BY 1").fetchall()
+            self.assertEqual(rows, [(11,), (12,)])
+            fields = con.execute(f"SELECT name FROM parquet_schema('{path}') WHERE type IS NOT NULL").fetchall()
+            self.assertEqual(fields, [("marker",), ("marker",)])
+
 
 class ReportingSemantics(unittest.TestCase):
     def setUp(self):
@@ -34,6 +55,16 @@ class ReportingSemantics(unittest.TestCase):
         self.build();s=data.summary(db=self.db);r=s[(s.scope=='all')&(s.device_group=='ALL_DEVICES')].iloc[0]
         self.assertEqual((r.purchase_sessions,r.strict_purchase,r.tie_only,r.all_present_not_ordered,r.missing_prerequisite),(4,1,1,1,1))
         self.assertEqual(r.upper_purchase,2)
+    def test_tied_first_cart_with_later_strict_path_counts_once(self):
+        for event, time in [('view_item', 1), ('add_to_cart', 1), ('add_to_cart', 2),
+                            ('begin_checkout', 3), ('purchase', 4)]:
+            self.add('repeat', event, '20201201', time)
+        self.build()
+        s = data.summary(db=self.db)
+        r = s[(s.scope == 'all') & (s.device_group == 'ALL_DEVICES')].iloc[0]
+        self.assertEqual((r.purchase_sessions, r.strict_purchase, r.upper_purchase, r.tie_only),
+                         (1, 1, 1, 0))
+
     def test_fixed_date_flags_survive_device_filter_and_empty_days(self):
         self.add('d','purchase','20201102',1,'desktop');self.add('m','view_item','20201103',1,'mobile');self.build()
         d=data.daily('2020-11-02','2020-11-03',['mobile'],self.db)

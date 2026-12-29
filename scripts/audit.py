@@ -1,5 +1,6 @@
 """Run SQL audit offline against the verified local event extract."""
 import csv
+from glob import escape
 import hashlib
 import json
 from pathlib import Path
@@ -146,6 +147,11 @@ QUERIES = {
  'quality_by_date_device_source': 'SELECT * FROM quality_by_date_device_source ORDER BY ALL',
 }
 
+def parquet_pattern(raw):
+    """Keep directory names literal in the SQL string and glob only the file name."""
+    return escape(raw.as_posix()).replace("'", "''") + "/*.parquet"
+
+
 def main():
     start = time.monotonic()
     manifest = json.loads((ROOT/'provenance/source_manifest.json').read_text(encoding='utf-8'))
@@ -159,7 +165,7 @@ def main():
     warehouse = ROOT/'data/warehouse'; warehouse.mkdir(parents=True,exist_ok=True)
     con = duckdb.connect(str(warehouse/'audit.duckdb'))
     con.execute("SET threads=4; SET memory_limit='2GB'")
-    path = (ROOT/'data/raw/*.parquet').as_posix().replace("'","''")
+    path = parquet_pattern(ROOT / 'data/raw')
     con.execute(f"CREATE OR REPLACE VIEW raw_events AS SELECT * FROM read_parquet('{path}')")
     for sql in sorted((ROOT/'sql').glob('*.sql')):
         con.execute(sql.read_text(encoding='utf-8')); print(f'Built {sql.name}',flush=True)

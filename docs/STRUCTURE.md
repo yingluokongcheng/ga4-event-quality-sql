@@ -17,7 +17,10 @@ ga4-event-quality-sql/
 │       ├── 04_reporting.sql      Fixed flags and reporting tables
 │       └── summary.sql           Cohort/device metrics
 ├── scripts/                      Download, audit, analysis, report, setup
+├── scripts/verify_reproduction.py  Cache-only preflight and isolated rebuild
 ├── tests/                        Semantics, reporting, dashboard
+├── tests/test_saved_sessions.py   Reconcile session counts without DuckDB
+├── tests/test_reproduction.py     Inventory, isolation and failure cases
 ├── docs/
 │   ├── SQL_WALKTHROUGH.md         Implemented SQL decisions
 │   ├── ZERO_CART_RUNS.md          Calendar checks and audit reconciliation
@@ -43,5 +46,7 @@ ga4-event-quality-sql/
 ```
 
 Generated locally and excluded: .venv/, data/raw/, data/warehouse/, __pycache__/ and DuckDB runtime files. No cloud credentials are needed.
+
+The three dashboard screenshots in this working copy use PNG encoding. Their decoded pixels match the earlier JPEG images stored under the same names. Historical verification files keep their original hashes.
 
 The root README presents the question and findings, then links each SQL skill to source. Chinese material and historical results remain directly accessible.

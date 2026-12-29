@@ -2,7 +2,7 @@
 
 [English README](README.md) · [SQL 实现导读](docs/SQL_WALKTHROUGH.md) · [结果与历史索引](reports/README.md)
 
-**状态：已按确认版本发布至 [ga4-event-quality-sql](https://github.com/yingluokongcheng/ga4-event-quality-sql)。** 英文 README 为主页，中文说明、审计和全部结果保留。发布未追加分析或调整口径。
+[公开仓库](https://github.com/yingluokongcheng/ga4-event-quality-sql) · [历史快照](https://github.com/yingluokongcheng/ga4-event-quality-sql/tree/f1670184685df756224764c3f6f942a53ac8d525)。英文主页、中文说明、审计和全部结果均保留。本次更新复现步骤，沿用原分析口径。
 
 ## 研究问题
 
@@ -64,18 +64,36 @@
 
 ## 本地运行
 
-仓库不含虚拟环境、原始数据和数据库。下载脚本复用校验通过的本地文件，只有新内容通过大小和两项哈希校验后才会逐个替换损坏的缓存。只检查缓存可运行 `python scripts/download.py --verify-only`。
+所有命令在仓库根目录执行。无需 Google Cloud、计费项目或凭据。先按手头材料选择入口。
 
-建议使用已验证的 Python 3.12，在仓库根目录运行以下命令。
+**只有汇总报告。** 用 Python 标准库核对图表、三组会话、设备小计与四类路径。可确认允许时间并列后，完整路径从 2,778 增至上限 2,834。该步骤只检查已保存的结果。
+
+```powershell
+python -B scripts/plot_coverage.py --check
+python -B -m unittest discover -s tests -p test_saved_sessions.py -v
+```
+
+**已有环境和缓存。** 以下示例使用项目的 `.venv`，也可改用已装齐[锁定依赖](requirements-lock.txt)的解释器。默认读取 `data/raw/` 中的 114 个 Parquet 文件。缓存放在其他位置时，在两条命令后都加上 `--cache "../ga4-cache"`，指向存放文件的目录。
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts/verify_reproduction.py --preflight-only
+.\.venv\Scripts\python.exe -B scripts/verify_reproduction.py
+```
+
+第一条只读检查文件清单、依赖版本和输入哈希。第二条重复预检，在临时目录中从空数据库重建，核对全部 35 份输出，检查图表并运行完整测试。成功时查看 `regenerated_identical` 是否为 35，以及 `tests_passed` 的实际数量。两条命令均不安装、不下载，不会覆盖原数据库或报告。请预留至少 2 GB 本地空间。临时目录正常退出时自动清理。
+
+参考环境为 Windows、Python 3.12.14。严格逐字节核验要求 Windows CRLF 换行，不能用 `-O`。其他系统可先用汇总检查。旧版审计说明中的 `scripts/report.py` 属于早期版本。
+
+审计失败时，请保留简短报错和根目录清单。报错会给出退出码、最后报告完成的 SQL 阶段，以及可取得的异常类型和行号。早期一次失败只留下步骤名称，原因仍未知。本版读取 Parquet 和日汇总 CSV 时会按目录原名处理方括号。[历史打包哈希](reports/packaging_verification.json)对应当时的快照，当前版本请核对根目录清单。
+
+**首次安装及常驻看板。** 仅在需要时，在独立工作副本中运行以下命令。初始化会安装依赖、按需下载约 274 MB 数据，并在该副本中重建数据库和报告。Windows 也可依次双击 `Setup.cmd` 和 `Start_dashboard.cmd`。存在 `py` 启动器时，前者指定 Python 3.12。
 
 ```powershell
 python scripts/setup_local.py
-.venv/Scripts/python -m streamlit run app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Windows也可依次双击Setup.cmd、Start_dashboard.cmd。打开http://127.0.0.1:8501，保持启动进程运行，Ctrl+C结束。若本看板已在该端口运行，直接打开地址即可。macOS/Linux改用.venv/bin/python，未在本轮跨平台验证。
-
-首次安装和下载需要普通网络、约274MB源数据和额外环境/数据库空间，建议预留2GB以上。无需Google Cloud、计费项目或凭据。初始化后使用本地数据，服务只绑定本机，关闭Streamlit使用统计。
+打开 http://127.0.0.1:8501，保持启动进程运行，按 Ctrl+C 结束。仅绑定本机，关闭 Streamlit 使用统计。离线验证不会启动常驻看板。
 
 在事件质量页选择全部设备和 11 月 21–24 日，能看到 4 个标记日中共 416 次购买事件。改为 12 月后，页面会说明范围内无标记日。设备在某日无记录时，事件数量保留为缺失。
 

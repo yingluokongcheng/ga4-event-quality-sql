@@ -37,6 +37,19 @@ def fixture(*days):
 
 
 class ZeroCartRuns(unittest.TestCase):
+    def test_brackets_do_not_select_a_neighboring_csv(self):
+        with TemporaryDirectory() as directory:
+            for name, carts in (("copy [ab]", 0), ("copy a", 3)):
+                folder = Path(directory) / name
+                folder.mkdir()
+                with (folder / "daily.csv").open("w", encoding="utf-8", newline="") as stream:
+                    writer = csv.writer(stream)
+                    writer.writerow(["observed_date", "event_rows", "view_events", "cart_events",
+                                     "checkout_events", "purchase_events", "has_records", "flagged"])
+                    writer.writerow(day("2020-11-01", carts))
+            rows = read_runs(Path(directory) / "copy [ab]" / "daily.csv")
+            self.assertEqual([r["finding"] for r in rows], ["zero_cart"])
+
     def test_calendar_order_crosses_year_and_flag_changes(self):
         runs = fixture(
             day("2021-01-01", flag=True),

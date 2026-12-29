@@ -6,7 +6,7 @@ DuckDB · SQL · Parquet · Python · Streamlit
 
 [Business case](docs/BUSINESS_CASE.md) · [中文说明](README.zh-CN.md) · [SQL walkthrough](docs/SQL_WALKTHROUGH.md) · [Metric contracts](docs/METRICS.md) · [Results & history](reports/README.md)
 
-> Published project: [yingluokongcheng/ga4-event-quality-sql](https://github.com/yingluokongcheng/ga4-event-quality-sql). All 92 dates, the fixed 18 flagged dates, timestamp ties and unfavorable findings are retained.
+> [Public repository](https://github.com/yingluokongcheng/ga4-event-quality-sql) · [Earlier snapshot](https://github.com/yingluokongcheng/ga4-event-quality-sql/tree/f1670184685df756224764c3f6f942a53ac8d525). The analysis retains all 92 dates, the 18 flagged dates, timestamp ties and unfavorable findings.
 
 ## Research question
 
@@ -87,50 +87,52 @@ The screenshot shows the local application. On the quality page, select November
 
 ## Run locally
 
-**Tested environment:** Windows, Python 3.12, DuckDB 1.4.3 and Streamlit 1.50.0. Other operating systems have documented commands but were not validated in this run.
+Choose the check that fits the files you have. Run commands from the repository root. No Google Cloud account, billing or credentials are needed.
 
-Download/extract the repository and open a terminal in its root. Run:
+### Saved reports only
 
-```powershell
-python scripts/setup_local.py
-.venv/Scripts/python -m streamlit run app.py
+These checks use only the Python standard library. They verify the chart against daily counts and reconcile the saved session tables with the audit. They do not rebuild events.
+
+```sh
+python -B scripts/plot_coverage.py --check
+python -B -m unittest discover -s tests -p test_saved_sessions.py -v
 ```
 
-On Windows, you can instead double-click **Setup.cmd**, then **Start_dashboard.cmd**. Setup creates `.venv`, installs pinned dependencies, downloads 114 files at a fixed commit, verifies hashes and builds the local database/results. The setup script accepts Python 3.10+, but Python 3.12 is the tested version.
-
-Open **http://127.0.0.1:8501** and keep the process running; Ctrl+C stops it. If this dashboard is already running there, open the address without starting a second instance. On macOS/Linux, use `.venv/bin/python`.
-
-Initial installation/download requires ordinary internet access and about 274 MB of source data, plus space for dependencies and the database (allow roughly 2 GB or more). **No Google Cloud project, billing or credentials are required.** After setup, analysis uses local data. The service binds to loopback only and Streamlit usage collection is disabled. If another application occupies the port, add `--server.port=8502`.
-
-Raw data, databases and virtual environments are excluded. With the bundled manifest, the downloader reuses valid files and checks a replacement against the expected size, Git blob and SHA-256 before replacing a damaged file. It does this one file at a time. Network access is needed for missing or damaged files. To inspect a cache without modifying it, use the verification command below.
+With DuckDB 1.4.3 in the same Python environment, also run `python scripts/zero_cart_runs.py` and `python -m unittest discover -s tests -p test_zero_cart_runs.py -v`. For an existing project environment on Windows, replace `python` with `.\.venv\Scripts\python.exe`. The [session checks](tests/test_saved_sessions.py) distinguish 2,778 strict paths from the 2,834 tie-compatible upper bound. The [daily query](docs/ZERO_CART_RUNS.md) counts events on flagged days.
 
 ## Rebuild and validate
 
-For a quick check without the raw extract, run these commands from the repository root. The SVG check uses the Python standard library. The SQL tests also require DuckDB.
+### Existing environment and cached data
 
-```sh
-python scripts/plot_coverage.py --check
-python -m unittest discover -s tests -p test_zero_cart_runs.py -v
-python -m unittest discover -s tests -p test_verify_only.py -v
-```
-
-Run [plot_coverage.py](scripts/plot_coverage.py) without `--check` to regenerate the chart from the saved daily table. The chart checks the fixed snapshot. Use the separate SQL diagnostic to investigate a mismatch.
-
-Stop the dashboard before rebuilding the database. The first command below only checks the cache and never rewrites the source manifest. Run the remaining build steps in a working copy to preserve earlier exports.
+Use the Windows Python interpreter with the [locked packages](requirements-lock.txt). The example assumes a project `.venv`. A different existing interpreter works if it has the same packages. Keep the original reports and [package manifest](package_manifest.json) together.
 
 ```powershell
-.venv/Scripts/python scripts/download.py --verify-only
-.venv/Scripts/python scripts/audit.py
-.venv/Scripts/python scripts/build_analysis.py
-.venv/Scripts/python scripts/report_analysis.py
-.venv/Scripts/python -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -B scripts/verify_reproduction.py --preflight-only
+.\.venv\Scripts\python.exe -B scripts/verify_reproduction.py
 ```
 
-The original audit HTML is a retained historical report; these commands rebuild audit CSV/JSON and the current analysis HTML. Full tests require setup/data. To run only the six synthetic path-semantic tests after installing dependencies:
+Both commands read the 114 files in `data/raw/`. To use a separate cache, append `--cache "../ga4-cache"` to both commands, pointing directly to the Parquet folder. Neither command installs packages or downloads files.
+
+- **Preflight** checks the package hashes, pinned versions and the exact cache inventory. It checks size, Git blob ID and SHA-256 for every input. Missing or changed files stop the run.
+- **Full verification** repeats preflight, copies the verified inputs into a private temporary directory, creates a new DuckDB database, rebuilds the audit and follow-up reports, checks the chart and runs all tests including Streamlit AppTest. The generated output set must contain exactly the 35 expected files with identical bytes. Look for `regenerated_identical` equal to 35 and `tests_passed` in the JSON summary.
+- **Preservation** keeps the source database and reports untouched. The old audit HTML and `reproduction_check.json` are historical evidence. Neither counts as regenerated. Temporary data and the database are removed on normal exit. Allow at least 2 GB of free local space. The verifier does not launch a live dashboard.
+
+The reference run used Windows, Python 3.12.14 and DuckDB 1.4.3. The strict check expects Windows CRLF text output and normal Python without `-O`. On other systems use the saved-report checks. A mismatch calls for checking the environment and original files before interpreting a result. Do not refresh the reference hashes to make a check pass.
+
+If the audit fails, keep the short diagnostic and the package manifest. The diagnostic includes the exit code, the last SQL stage reported and, when available, the error type and script line. An earlier run retained only the step name, so its cause is unknown. This version treats square brackets in directory names literally when reading Parquet and the daily CSV. The historical [packaging hashes](reports/packaging_verification.json) describe an earlier snapshot. Use the root manifest for this version.
+
+### First setup and interactive dashboard
+
+Only use this step if you want a persistent local database and dashboard. Run it in a separate working copy because setup installs dependencies, can download about 274 MB of inputs, and rebuilds reports in place. It depends on upstream availability. Use Python 3.12 on Windows, with at least 2 GB of free disk space.
 
 ```powershell
-.venv/Scripts/python -m unittest discover -s tests -p test_semantics.py -v
+python scripts/setup_local.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
+
+Alternatively, double-click `Setup.cmd` then `Start_dashboard.cmd`. When the Windows `py` launcher is present, `Setup.cmd` requests Python 3.12. The setup script reuses verified cache files and verifies each replacement before replacing a damaged file. For a read-only cache check use `python scripts/download.py --verify-only`.
+
+Open **http://127.0.0.1:8501**. The service binds to loopback with usage collection disabled. Use `--server.port=8502` if the port is occupied. Stop it with Ctrl+C before rebuilding. For a manual in-place build in an existing environment, run `scripts/audit.py`, `scripts/build_analysis.py` and `scripts/report_analysis.py` in that order with the same interpreter. The original audit instructions in `docs/AUDIT_V1_README.md` refer to an older layout.
 
 The original implementation milestone passed **14 tests**. Its [verification inventory](reports/verification.json) recorded **36 byte-identical files** (35 generated exports and one retained audit verification record) with Python socket connection/DNS methods blocked; this was not an operating-system firewall test. The original audit's 47 files remained unchanged. These checks validate local reproducibility and implemented semantics, not original-data completeness.
 
@@ -153,7 +155,7 @@ diagnostics/                  independent SQL over saved daily totals
 sql/                          event/session contracts, paths, audit and marts
 dashboard/data.py             shared read-only parameterized SQL
 app.py                        local Streamlit interface
-scripts/                      pinned download, build, report and setup
+scripts/                      pinned download, isolated verification, build and setup
 tests/                        semantic, reporting and UI checks
 docs/                         protocol, metrics, SQL walkthrough and review notes
 reports/audit_v1/              original audit CSV/JSON/Chinese HTML and checks

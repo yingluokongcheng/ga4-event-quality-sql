@@ -1,6 +1,7 @@
 """Print calendar runs from the bundled daily event aggregates as CSV."""
 
 import csv
+from glob import escape
 from pathlib import Path
 import sys
 
@@ -23,7 +24,8 @@ TYPES = {
 
 def write_runs(source, output):
     with duckdb.connect(":memory:") as con:
-        con.read_csv(str(source), header=True, dtype=TYPES).create_view("daily_coverage")
+        # DuckDB treats brackets in a file path as a glob, even for a single CSV.
+        con.read_csv(escape(Path(source).as_posix()), header=True, dtype=TYPES).create_view("daily_coverage")
         rows, dates = con.execute(
             "SELECT count(*), count(DISTINCT observed_date) FROM daily_coverage"
         ).fetchone()
