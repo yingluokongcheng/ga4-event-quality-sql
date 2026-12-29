@@ -4,7 +4,7 @@
 
 DuckDB · SQL · Parquet · Python · Streamlit
 
-[Business case](docs/BUSINESS_CASE.md) · [中文说明](README.zh-CN.md) · [SQL walkthrough](docs/SQL_WALKTHROUGH.md) · [Metric contracts](docs/METRICS.md) · [Results & history](reports/README.md)
+[Open interactive case](https://yingluokongcheng.github.io/ga4-event-quality-sql/) · [English dashboard](#local-dashboard) · [Business case](docs/BUSINESS_CASE.md) · [中文说明](README.zh-CN.md) · [SQL walkthrough](docs/SQL_WALKTHROUGH.md) · [Metric contracts](docs/METRICS.md) · [Results & history](reports/README.md)
 
 > [Public repository](https://github.com/yingluokongcheng/ga4-event-quality-sql) · [Earlier snapshot](https://github.com/yingluokongcheng/ga4-event-quality-sql/tree/f1670184685df756224764c3f6f942a53ac8d525). The analysis retains all 92 dates, the 18 flagged dates, timestamp ties and unfavorable findings.
 
@@ -15,6 +15,18 @@ DuckDB · SQL · Parquet · Python · Streamlit
 A missing step in a funnel is not automatically a lost customer. This project separates stage presence, strict event sequences and timestamp-compatible sequences before interpreting funnel differences. Device comparisons are supplementary.
 
 The analysis uses a pinned **third-party flattened GA4-derived extract**, not an export independently verified against Google's original tables. It covers **4,295,584 event rows, 360,129 identifiable sessions and 92 dates** from November 1, 2020 to January 31, 2021.
+
+## Interactive case
+
+**2,070 of 4,848 purchase sessions (42.70%) lacked a strictly ordered path.** Check how cart events were collected and exported before recommending changes to checkout.
+
+[![The case opens with the 42.70% gap and its denominator.](docs/images/case-en.jpg)](https://yingluokongcheng.github.io/ga4-event-quality-sql/)
+
+Open `preview/index.html` from a local copy with the whole [preview folder](preview/) intact. The case starts in English and supports 中文. It works with the four saved aggregate tables, without a database or a cloud account. [Two-minute walkthrough and verification](docs/PREVIEW.md).
+
+- Select **Nov 21–24** to see 416 purchase events alongside zero recorded cart events. Date presets apply only to event coverage.
+- Open **Purchase paths** and switch to **Allow ties**. Compare the 56 additional compatible paths with the 2,000 sessions missing a prerequisite.
+- Select **Devices** to inspect counts, denominators and weekly coverage for each device. Empty groups stay visible as gaps.
 
 ## When are add-to-cart events missing?
 
@@ -79,11 +91,23 @@ Pinned Parquet files + hash manifest
 
 ## Local dashboard
 
-Three Chinese-language pages cover event quality, observed purchase paths and descriptive device comparisons. Filters and CSV exports share reporting queries. Event charts use event dates; session panels use first-observed session dates; user-level follow-up uses checkout anchor dates.
+The full Streamlit dashboard queries DuckDB locally. Once it is running, open [English](http://127.0.0.1:8501/?lang=en) or [中文](http://127.0.0.1:8501/), the original default. Switch languages on any page while retaining the current filters. The CSV files keep their original field names and values.
+
+![English event quality dashboard with four daily series and both flagged periods](docs/images/quality-en.jpg)
+
+[English purchase paths and denominators](docs/images/paths-en.jpg) · [Original Chinese event coverage](reports/screenshots/quality.png) · [Original device comparison](reports/screenshots/device-comparison.png)
+
+All three pages support custom date and device filters. Event charts use event dates. Session panels use first-observed session dates after full-history construction. The separate follow-up uses each pseudo-user’s first checkout anchor. Its results do not change with the session group. The **Allow timestamp ties** control changes the sensitivity readout while the three headline metrics retain the strict definition.
+
+<details>
+<summary>Original Chinese dashboard screenshot</summary>
+
 
 ![Observed purchase paths: four evidence classes](reports/screenshots/purchase-paths.png)
 
-The screenshot shows the local application. On the quality page, select November 21–24 with all devices to see 416 purchase events across four flagged dates. Switch to December to see a period without fixed flags. Days with no records for the selected devices remain unknown. The original flags stay fixed across filters.
+</details>
+
+On the quality page, select November 21–24 with all devices to see 416 purchase events across four flagged dates. Switch to December to see a period without fixed flags. Days with no records for the selected devices remain unknown. The original flags stay fixed across filters.
 
 ## Run locally
 
@@ -94,6 +118,7 @@ Choose the check that fits the files you have. Run commands from the repository 
 These checks use only the Python standard library. They verify the chart against daily counts and reconcile the saved session tables with the audit. They do not rebuild events.
 
 ```sh
+python -B scripts/build_preview.py --check
 python -B scripts/plot_coverage.py --check
 python -B -m unittest discover -s tests -p test_saved_sessions.py -v
 ```
@@ -114,7 +139,7 @@ Use the Windows Python interpreter with the [locked packages](requirements-lock.
 Both commands read the 114 files in `data/raw/`. To use a separate cache, append `--cache "../ga4-cache"` to both commands, pointing directly to the Parquet folder. Neither command installs packages or downloads files.
 
 - **Preflight** checks the package hashes, pinned versions and the exact cache inventory. It checks size, Git blob ID and SHA-256 for every input. Missing or changed files stop the run.
-- **Full verification** repeats preflight, copies the verified inputs into a private temporary directory, creates a new DuckDB database, rebuilds the audit and follow-up reports, checks the chart and runs all tests including Streamlit AppTest. The generated output set must contain exactly the 35 expected files with identical bytes. Look for `regenerated_identical` equal to 35 and `tests_passed` in the JSON summary.
+- **Full verification** repeats preflight, copies the verified inputs into a private temporary directory, creates a new DuckDB database, rebuilds the audit and follow-up reports, checks the chart and runs the Python suite including Streamlit AppTest and preview reconciliation. The optional JavaScript checks run separately with `node --test tests/preview_metrics.test.cjs`. The generated output set must contain exactly the 35 expected files with identical bytes. Look for `regenerated_identical` equal to 35 and `tests_passed` in the JSON summary.
 - **Preservation** keeps the source database and reports untouched. The old audit HTML and `reproduction_check.json` are historical evidence. Neither counts as regenerated. Temporary data and the database are removed on normal exit. Allow at least 2 GB of free local space. The verifier does not launch a live dashboard.
 
 The reference run used Windows, Python 3.12.14 and DuckDB 1.4.3. The strict check expects Windows CRLF text output and normal Python without `-O`. On other systems use the saved-report checks. A mismatch calls for checking the environment and original files before interpreting a result. Do not refresh the reference hashes to make a check pass.
@@ -154,7 +179,8 @@ README.md / README.zh-CN.md    English homepage and Chinese explanation
 diagnostics/                  independent SQL over saved daily totals
 sql/                          event/session contracts, paths, audit and marts
 dashboard/data.py             shared read-only parameterized SQL
-app.py                        local Streamlit interface
+app.py / dashboard/i18n.py     bilingual Streamlit interface and labels
+preview/                      self-contained interactive case on saved aggregates
 scripts/                      pinned download, isolated verification, build and setup
 tests/                        semantic, reporting and UI checks
 docs/                         protocol, metrics, SQL walkthrough and review notes

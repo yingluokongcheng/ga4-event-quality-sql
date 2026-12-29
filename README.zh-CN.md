@@ -1,6 +1,6 @@
 # 事件质量与观察到的购买路径诊断
 
-[English README](README.md) · [SQL 实现导读](docs/SQL_WALKTHROUGH.md) · [结果与历史索引](reports/README.md)
+[English README](README.md) · [交互案例](#交互案例) · [双语看板](#分析流程与看板) · [SQL 实现导读](docs/SQL_WALKTHROUGH.md) · [结果与历史索引](reports/README.md)
 
 [公开仓库](https://github.com/yingluokongcheng/ga4-event-quality-sql) · [历史快照](https://github.com/yingluokongcheng/ga4-event-quality-sql/tree/f1670184685df756224764c3f6f942a53ac8d525)。英文主页、中文说明、审计和全部结果均保留。本次更新复现步骤，沿用原分析口径。
 
@@ -11,6 +11,16 @@
 以事件质量与可观察购买路径为主线，设备比较为辅助。未记录购买不等于真实流失；记录异常不等于已确认埋点故障。数据为固定版本的第三方GA4扁平化副本，未与Google原始表或后台订单逐行核对。
 
 覆盖2020-11-01至2021-01-31，共92天、4,295,584条事件记录、360,129个可识别会话。
+
+## 交互案例
+
+4,848 个有购买记录的会话中，2,070 个缺少严格有序的完整路径，占 42.70%。建议先检查加购事件采集与导出，再决定是否需要调整结算流程。
+
+在本地副本中保留整个 [preview 目录](preview/)，直接打开 `preview/index.html`。首屏默认英文，右上角可切换中文。页面只使用四份既有公开汇总，无需数据库或云端账号。[英文实拍](docs/images/case-en.jpg) · [操作与复核说明](docs/PREVIEW.md)
+
+- 选择 11 月 21–24 日，可查看零加购与 416 次购买事件。时段选择只影响事件区域。
+- 切换到购买路径，选择允许同刻，可对照多出的 56 条可能路径与 2,000 个缺少前置阶段的会话。
+- 设备页可按会话组查看每周分子和分母。无样本时保留缺口。
 
 ## 先看两段连续零加购日期
 
@@ -52,6 +62,10 @@
 
 ## 分析流程与看板
 
+本地启动后默认进入[中文版](http://127.0.0.1:8501/)，也可[直达英文版](http://127.0.0.1:8501/?lang=en)。切换语言保留当前页和筛选条件，CSV 导出保留原始字段及数据。看板使用 DuckDB 查询，可自定义日期与设备。允许同刻只切换敏感性解读，主要指标仍按严格顺序计算。
+
+[英文事件质量看板](docs/images/quality-en.jpg) · [英文会话对照](docs/images/paths-en.jpg)
+
 先审计覆盖、身份、会话质量、交易字段和时间并列，再固定后续口径。看板有三页：
 
 - 事件覆盖与质量：按事件发生日期展示，18天固定标记不随筛选重定义。
@@ -60,7 +74,7 @@
 
 24小时后续观察以每个伪用户首次结账为锚点，属于独立用户层分析。尾部随访不足者单列，不算失败；跨会话购买不等于同一购物车被挽回。
 
-![本地看板：购买路径分类](reports/screenshots/purchase-paths.png)
+![保留的原版中文看板截图，展示购买路径分类](reports/screenshots/purchase-paths.png)
 
 ## 本地运行
 
@@ -69,6 +83,7 @@
 **只有汇总报告。** 用 Python 标准库核对图表、三组会话、设备小计与四类路径。可确认允许时间并列后，完整路径从 2,778 增至上限 2,834。该步骤只检查已保存的结果。
 
 ```powershell
+python -B scripts/build_preview.py --check
 python -B scripts/plot_coverage.py --check
 python -B -m unittest discover -s tests -p test_saved_sessions.py -v
 ```
@@ -80,7 +95,7 @@ python -B -m unittest discover -s tests -p test_saved_sessions.py -v
 .\.venv\Scripts\python.exe -B scripts/verify_reproduction.py
 ```
 
-第一条只读检查文件清单、依赖版本和输入哈希。第二条重复预检，在临时目录中从空数据库重建，核对全部 35 份输出，检查图表并运行完整测试。成功时查看 `regenerated_identical` 是否为 35，以及 `tests_passed` 的实际数量。两条命令均不安装、不下载，不会覆盖原数据库或报告。请预留至少 2 GB 本地空间。临时目录正常退出时自动清理。
+第一条只读检查文件清单、依赖版本和输入哈希。第二条重复预检，在临时目录中从空数据库重建，核对全部 35 份输出，检查图表并运行 Python 测试。JavaScript 计算可另用 `node --test tests/preview_metrics.test.cjs` 核对，无需安装 npm 包。成功时查看 `regenerated_identical` 是否为 35，以及 `tests_passed` 的实际数量。两条命令均不安装、不下载，不会覆盖原数据库或报告。请预留至少 2 GB 本地空间。临时目录正常退出时自动清理。
 
 参考环境为 Windows、Python 3.12.14。严格逐字节核验要求 Windows CRLF 换行，不能用 `-O`。其他系统可先用汇总检查。旧版审计说明中的 `scripts/report.py` 属于早期版本。
 
