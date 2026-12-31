@@ -42,3 +42,7 @@ Sessions touching the 18 flagged dates included **815 purchase sessions but zero
 The extract was not reconciled with Google's original tables. Pseudo-users are not verified people, sessions are not verified orders, and paths need not follow one item or cart. Missing records cannot identify tracking failure, true churn or its cause. Revenue and attribution questions were suspended because available fields did not support them. No conversion improvement or business impact was measured.
 
 Published business case · 18 Oct 2026. Analysis and historical results remain in the project repository.
+
+## Verification update · December 2026
+
+The 14 tests above describe the [original analysis](../reports/verification.json). The [December 29 release](https://github.com/yingluokongcheng/ga4-event-quality-sql/tree/b6e8473d79bff1b0a42c0ad1d02d144299d5342e/tests) passed 65 Python tests and 5 separate JavaScript tests. The 35 regenerated exports matched the original files byte for byte. The archived audit record was checked separately.

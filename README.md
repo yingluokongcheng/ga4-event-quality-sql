@@ -1,6 +1,6 @@
 # GA4 Event Quality & Observed Purchase Paths
 
-**A local SQL analytics project investigating what an ecommerce funnel can tell us when event coverage and timestamp ordering are incomplete.**
+**A local SQL analytics project investigating what an ecommerce funnel can reveal when event coverage and timestamp ordering are incomplete.**
 
 DuckDB · SQL · Parquet · Python · Streamlit
 
@@ -10,7 +10,7 @@ DuckDB · SQL · Parquet · Python · Streamlit
 
 ## Research question
 
-**How do event coverage gaps and ambiguous event order affect the purchase paths we can observe?**
+**How do event coverage gaps and ambiguous event order affect observed purchase paths?**
 
 A missing step in a funnel is not automatically a lost customer. This project separates stage presence, strict event sequences and timestamp-compatible sequences before interpreting funnel differences. Device comparisons are supplementary.
 
@@ -54,6 +54,12 @@ A session touches the flagged period if **any of its events** falls on November 
 All 4,848 purchase sessions partition into **2,778 strict complete**, **56 only tie-compatible**, **14 all stages present but not ordered even allowing ties**, and **2,000 missing prerequisites**. These classify observed records, not customer intent.
 
 [Comparison CSV](reports/analysis/session_comparisons.csv) · [Machine-readable results](reports/analysis/analysis_results.json)
+
+## My analytical decisions
+
+I asked for a data audit and specified that a missing purchase record alone could not establish churn. I agreed to focus on event quality and observed purchase paths, with device comparisons as a secondary question. I asked to keep the 18 flagged days and tied timestamps visible in the dashboard.
+
+The [session counts](reports/analysis/session_comparisons.csv) explain the recommendation to check tracking first. Of 2,070 incomplete paths, 2,000 lacked a prerequisite event. Allowing ties added just 56 possible paths. Codex assisted with the [SQL](sql/02_paths.sql), dashboards, tests and documentation.
 
 ## SQL skills demonstrated
 
